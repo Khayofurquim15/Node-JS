@@ -1,0 +1,26 @@
+{
+  "name": "node-js",
+  "version": "1.0.0",
+  "description": "aprendendo conceitos do node, bibliotecas e o back-end",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Khayofurquim15/Node-JS.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Khayofurquim15/Node-JS/issues"
+  },
+  "homepage": "https://github.com/Khayofurquim15/Node-JS#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
