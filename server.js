@@ -9,17 +9,14 @@ const app = express();
 app.use(express.json())
 const PORT = 3000;
 
-const ObjRes = {
-    nome:'khayo',
-    idade: 16,
-    profissao:'dev'
-}
+const listaUsuarios = [];
 
-app.get('/', (req, res)=> {
-    res.json(ObjRes.nome)
+app.post('/cadastro', (req, res)=>{
+
+    const usuario = req.body;
+
+    listaUsuarios.push(usuario);
+    res.status(201).json(listaUsuarios);
 });
 
-app.listen(PORT, ()=>{
-    console.log(`O servidor está rodando na porta ${PORT} `)
-});
-
+app.listen(PORT, ()=> console.log(`O servidor está rodando na porta ${PORT} `));
