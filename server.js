@@ -9,14 +9,23 @@ const app = express();
 app.use(express.json())
 const PORT = 3000;
 
-const listaUsuarios = [];
+const listaProdutos = [];
 
-app.post('/cadastro', (req, res)=>{
+app.post('/cadastrar', (req, res)=>{
 
-    const usuario = req.body;
+    const produto = req.body;
 
-    listaUsuarios.push(usuario);
-    res.status(201).json(listaUsuarios);
+    listaProdutos.push(produto);
+    res.status(201).json(listaProdutos);
 });
+
+app.get('/produtos', (req, res)=> {
+    
+    if(listaProdutos.length == 0){
+        res.json({message:'Nenhum produto na lista...'});
+    }
+    res.json(listaProdutos);
+});
+
 
 app.listen(PORT, ()=> console.log(`O servidor está rodando na porta ${PORT} `));
