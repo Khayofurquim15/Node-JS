@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import produtosRouter from "./routes/produtosRouter.js";
 import message from "./routes/message.js";
+import cadastro from "./routes/cadastro.js";
 
 // GET - PEGAR
 // POST - CRIAR
@@ -20,5 +21,6 @@ app.use('/produtos', produtosRouter);
 
 app.use('/message', message);
 
+app.use('/cadastro', cadastro);
 
 app.listen(PORT, ()=> console.log(`O servidor está rodando na porta ${PORT} `));

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import './App.css'
+import Formulario from './components/formulario';
 
 function App() {
   const [message, setMessage] = useState('Esse é o Frontend!');
@@ -27,6 +28,8 @@ function App() {
       <button onClick={verMensagem} >
         Ver Mensagem
       </button>
+
+      <Formulario />
     </div>
   );
 };
