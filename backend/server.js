@@ -42,6 +42,7 @@ app.get('/produtos/:id', (req, res)=> {
     res.json(findProduto);
 });
 
+// mensagem dada ao front end
 app.get('/message', (req, res)=> {
     res.json({message: 'Olá aqui é o back-end!'});
 });
