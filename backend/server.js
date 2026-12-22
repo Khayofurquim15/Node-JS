@@ -11,7 +11,7 @@ app.use(express.json());
 const PORT = 3000;
 
 // permite que o navegador reconheça e deixe a troca entre portas diferentes
-app.use(cors({origin: "http://127.0.0.1:3001"}));
+app.use(cors({ origin: "http://localhost:5173" }));
 
 const listaProdutos = [
     {id:1, name:"Batata", price: 5},
