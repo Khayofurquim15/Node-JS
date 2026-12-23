@@ -40,10 +40,10 @@ function Formulario({funcao}){
     };
 
     return(
-        <form onSubmit={pegarForm} >
+        <form onSubmit={pegarForm} style={{display:'flex', flexFlow:'column', gap:'20px', width:'400px'}} >
             <h2>Adicionar Produto</h2>
 
-            <input
+            <input style={{padding:'10px'}}
                 type="text"
                 placeholder="Nome do produto..."
                 required
@@ -52,7 +52,7 @@ function Formulario({funcao}){
                 id="name"
             />
 
-            <input
+            <input style={{padding:'10px'}}
                 type="number"
                 placeholder="Preço do produto..."
                 required
@@ -62,7 +62,9 @@ function Formulario({funcao}){
                 id="price"
             />
 
-            <button type="submit" >Adicionar Produto</button>
+            <button type="submit" style={{padding:'10px'}} >
+                Adicionar Produto
+            </button>
 
             {status && <p>{status}</p> } 
         </form>

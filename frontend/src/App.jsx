@@ -28,10 +28,11 @@ function App() {
 
 
   const [listaProdutos, setListaProdutos] = useState([]);
-  const [loadMessage, setLoadMessage] = useState('Carregando produtos...');
+  const [loadMessage, setLoadMessage] = useState('');
 
   async function pegarLista() {
-
+    setLoadMessage('Carregando Produtos...');
+    
     try {
       const resposta = await fetch('http://localhost:3000/cadastro/pegar');
 
@@ -44,7 +45,7 @@ function App() {
       // verifica se dado é um array
       setListaProdutos(Array.isArray(data) ? data: []);
       
-      
+     setLoadMessage('');
     } catch (error) {
       console.log(error)
       setLoadMessage('Erro ao carregar lista...')
@@ -68,7 +69,8 @@ function App() {
       <div>
         <h2>Lista de Produtos</h2>
 
-        <p> {loadMessage} </p>
+        {loadMessage && <p>{loadMessage}</p> }
+
         <ul>
           {listaProdutos.map((item)=> (
             <ItemLista key={item.id} produto={item} funcao={pegarLista} />

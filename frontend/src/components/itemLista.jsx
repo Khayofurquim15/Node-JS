@@ -27,7 +27,7 @@ function ItemLista({produto, funcao}){
 
 
     return(
-        <li>
+        <li style={{display:'flex', justifyContent:'space-between', alignItems:'center', width:'400px', fontWeight:'bold', fontSize:'1.2em'}} >
             <p>Nome: {produto.name} </p>
             <p>Preço: R$ {Number(produto.price).toFixed(2)} </p>
             <button onClick={removerProduto} >Excluir</button>
