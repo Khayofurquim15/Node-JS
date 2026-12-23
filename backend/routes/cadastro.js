@@ -2,8 +2,12 @@ import express from "express";
 
 const app = express();
 const router = express.Router();
+app.use(express.json())
 
-const listaProdutos = [];
+const listaProdutos = [
+    {id:12, name:'feijao', price:7},
+    {id:99, name:'exemplo', price:99}
+];
 
 router.post('/', async (req, res)=> {
     try {
@@ -23,6 +27,16 @@ router.post('/', async (req, res)=> {
         console.log(error)
         res.json({message: 'Erro no servidor...'})
     };
+});
+
+router.get('/pegar', (req, res)=> {
+    try {
+        return res.json(listaProdutos);
+
+    } catch (error) {
+        console.log(error)
+        return res.json({message: 'Erro no sistema...'})
+    }
 });
 
 export default router;

@@ -1,11 +1,15 @@
 import { useState } from 'react';
 import './App.css'
 import Formulario from './components/formulario';
+import { useEffect } from 'react';
 
 function App() {
+
   const [message, setMessage] = useState('Esse é o Frontend!');
 
+
   async function verMensagem() {
+
     try {
       const resposta = await fetch('http://localhost:3000/message');
 
@@ -21,6 +25,35 @@ function App() {
     };
   };
 
+
+  const [listaProdutos, setListaProdutos] = useState([]);
+  const [loadMessage, setLoadMessage] = useState('Carregando produtos...')
+
+  async function pegarLista() {
+
+    try {
+      const resposta = await fetch('http://localhost:3000/cadastro/pegar');
+
+      if(!resposta.ok){
+        throw new Error(`Erro ao pegar a lista: ${resposta.status} `);
+      }
+
+      const data = await resposta.json();
+
+      setListaProdutos(Array.isArray(data) ? data: []);
+      
+      
+    } catch (error) {
+      console.log(error)
+      setLoadMessage('Erro ao carregar lista...')
+    };
+  };
+
+  useEffect(()=> {
+    pegarLista();
+  }, []); 
+
+  console.log(listaProdutos)
   return (
     <div>
       <h1>{message}</h1>
@@ -30,6 +63,22 @@ function App() {
       </button>
 
       <Formulario />
+
+      <div>
+        <h2>Lista de Produtos</h2>
+
+        <p> {loadMessage} </p>
+        <ul>
+          {listaProdutos.map((item)=> (
+            <li key={item.id} >
+              {item.name}
+              {Number(item.price).toFixed(2)}
+            </li>
+          ))}
+        </ul>
+
+      </div>
+
     </div>
   );
 };
