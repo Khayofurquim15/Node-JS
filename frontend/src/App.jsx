@@ -2,6 +2,7 @@ import { useState } from 'react';
 import './App.css'
 import Formulario from './components/formulario';
 import { useEffect } from 'react';
+import ItemLista from './components/itemLista';
 
 function App() {
 
@@ -27,7 +28,7 @@ function App() {
 
 
   const [listaProdutos, setListaProdutos] = useState([]);
-  const [loadMessage, setLoadMessage] = useState('Carregando produtos...')
+  const [loadMessage, setLoadMessage] = useState('Carregando produtos...');
 
   async function pegarLista() {
 
@@ -40,6 +41,7 @@ function App() {
 
       const data = await resposta.json();
 
+      // verifica se dado é um array
       setListaProdutos(Array.isArray(data) ? data: []);
       
       
@@ -53,7 +55,6 @@ function App() {
     pegarLista();
   }, []); 
 
-  console.log(listaProdutos)
   return (
     <div>
       <h1>{message}</h1>
@@ -62,7 +63,7 @@ function App() {
         Ver Mensagem
       </button>
 
-      <Formulario />
+      <Formulario funcao={pegarLista} />
 
       <div>
         <h2>Lista de Produtos</h2>
@@ -70,10 +71,7 @@ function App() {
         <p> {loadMessage} </p>
         <ul>
           {listaProdutos.map((item)=> (
-            <li key={item.id} >
-              {item.name}
-              {Number(item.price).toFixed(2)}
-            </li>
+            <ItemLista key={item.id} produto={item} />
           ))}
         </ul>
 

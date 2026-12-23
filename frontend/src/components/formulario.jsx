@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-function Formulario(){
+function Formulario({funcao}){
 
     const [name, setName] = useState('');
     const [price, setPrice] = useState('');
@@ -36,7 +36,7 @@ function Formulario(){
             console.log(error)
             setStatus('Erro ao cadastrar produto...')
         }
-        
+        funcao();
     };
 
     return(
