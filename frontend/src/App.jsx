@@ -71,7 +71,7 @@ function App() {
         <p> {loadMessage} </p>
         <ul>
           {listaProdutos.map((item)=> (
-            <ItemLista key={item.id} produto={item} />
+            <ItemLista key={item.id} produto={item} funcao={pegarLista} />
           ))}
         </ul>
 
