@@ -3,11 +3,12 @@ import './App.css'
 import Formulario from './components/formulario';
 import { useEffect } from 'react';
 import ItemLista from './components/itemLista';
+import FormEdicao from './components/formEdicao';
 
 function App() {
 
   const [message, setMessage] = useState('Esse é o Frontend!');
-
+  const [produtoEdicao, setProdutoEdicao] = useState(null);
 
   async function verMensagem() {
 
@@ -73,12 +74,24 @@ function App() {
 
         <ul>
           {listaProdutos.map((item)=> (
-            <ItemLista key={item.id} produto={item} funcao={pegarLista} />
+            <ItemLista
+              key={item.id}
+              produto={item}
+              funcao={pegarLista} 
+              editar={setProdutoEdicao}
+            />
           ))}
         </ul>
 
       </div>
 
+          {produtoEdicao && (
+            <FormEdicao
+              produto={produtoEdicao}
+              aoCancelar={()=> setProdutoEdicao(null)}
+              funcao={pegarLista}
+          />)}
+          
     </div>
   );
 };

@@ -1,8 +1,7 @@
 import React, { useState } from "react";
+import FormEdicao from "./formEdicao";
 
-function ItemLista({produto, funcao}){
-
-    const [status, setStatus] = useState('');
+function ItemLista({produto, funcao, editar}){
 
     const ID = produto.id;
 
@@ -31,6 +30,7 @@ function ItemLista({produto, funcao}){
             <p>Nome: {produto.name} </p>
             <p>Preço: R$ {Number(produto.price).toFixed(2)} </p>
             <button onClick={removerProduto} >Excluir</button>
+            <button onClick={()=> editar(produto)} >Editar</button>
         </li>
     );
 };

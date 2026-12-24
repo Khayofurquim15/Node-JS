@@ -5,8 +5,8 @@ const router = express.Router();
 app.use(express.json());
 
 const listaProdutos = [
-    {id:1210094, name:'feijao', price:7},
-    {id:193041, name:'exemplo', price:99}
+    {id:999999, name:'feijao', price:23},
+    {id:111111, name:'salgado', price:5.75}
 ];
 
 // rota que adiciona um novo produto
@@ -59,6 +59,45 @@ router.delete('/remover/:id', (req, res)=> {
     } catch (error) {
         console.log(error)
     }
+});
+
+// rota para editar um produto
+router.patch('/editar/:id', (req, res)=> {
+    try {
+        const {newName, newPrice} = req.body;
+        const id = Number(req.params.id);
+
+        // procura o produto pelo id pego na url
+        const produto = listaProdutos.find(item => item.id === id); 
+
+        if(newName !== undefined){
+            // formata o valor
+            const nameLimpo = String(newName).trim().toLocaleLowerCase();
+
+            if(!nameLimpo){ // verificação
+                return res.json({message:'Coloque um nome valido!'})
+            }
+         // troca os valores direto na lista
+         produto.name = nameLimpo;   
+        }
+
+        if(newPrice !== undefined ){
+            // formata o valor
+            const priceLimpo = Number(newPrice);
+            
+            if(priceLimpo <= 0){ // verificação
+                res.json({message:'Coloque um valor valido!'});
+            }
+         // troca os valores direto na lista
+         produto.price = priceLimpo;
+        }
+
+        return res.json({message:'Produto editado!'});
+        
+    } catch (error) {
+        console.log(error);
+        return res.json({message:'Erro ao editar produto...'});
+    };
 });
 
 export default router;
