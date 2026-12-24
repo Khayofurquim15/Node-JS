@@ -49,7 +49,7 @@ function App() {
      setLoadMessage('');
     } catch (error) {
       console.log(error)
-      setLoadMessage('Erro ao carregar lista...')
+      setLoadMessage(<button onClick={pegarLista} >Erro...Tentar novamente</button>);
     };
   };
 
@@ -72,7 +72,7 @@ function App() {
 
         {loadMessage && <p>{loadMessage}</p> }
 
-        <ul>
+        {listaProdutos.length > 0?  <ul>
           {listaProdutos.map((item)=> (
             <ItemLista
               key={item.id}
@@ -81,7 +81,7 @@ function App() {
               editar={setProdutoEdicao}
             />
           ))}
-        </ul>
+        </ul>: <p>Nenhum item na lista ainda...</p> }
 
       </div>
 
