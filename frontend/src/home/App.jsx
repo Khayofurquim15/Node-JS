@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import './App.css'
-import Formulario from './components/formulario';
+import Formulario from '../components/formulario';
 import { useEffect } from 'react';
-import ItemLista from './components/itemLista';
-import FormEdicao from './components/formEdicao';
+import ItemLista from '../components/itemLista';
+import FormEdicao from '../components/formEdicao';
 
 function App() {
 
@@ -35,7 +35,7 @@ function App() {
     setLoadMessage('Carregando Produtos...');
     
     try {
-      const resposta = await fetch('http://localhost:3000/cadastro/pegar');
+      const resposta = await fetch('http://localhost:3000/produtos/pegar');
 
       if(!resposta.ok){
         throw new Error(`Erro ao pegar a lista: ${resposta.status} `);

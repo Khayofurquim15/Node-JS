@@ -11,7 +11,7 @@ function Formulario({funcao}){
         setStatus('Enviando...');
         
         try {
-            const resposta = await fetch('http://localhost:3000/cadastro', {
+            const resposta = await fetch('http://localhost:3000/produtos/cadastro', {
                 method: 'POST', // metodo http utilizado
                 headers: {
                     'Content-Type': 'application/json', // o tipo de arquivo que vai passar

@@ -10,7 +10,7 @@ const listaProdutos = [
 ];
 
 // rota que adiciona um novo produto
-router.post('/', async (req, res)=> {
+router.post('/cadastro', async (req, res)=> {
     try {
         const {name, price} = await req.body;
 

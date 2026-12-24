@@ -1,8 +1,7 @@
 import express from "express";
 import cors from "cors";
-import produtosRouter from "./routes/produtosRouter.js";
 import message from "./routes/message.js";
-import cadastro from "./routes/cadastro.js";
+import produtos from "./routes/produtos.js";
 
 // GET - PEGAR
 // POST - CRIAR
@@ -17,10 +16,9 @@ const PORT = 3000;
 app.use(cors({ origin: "http://localhost:5173" }));
 
 // Organiza as rotas e deixa separadas
-app.use('/produtos', produtosRouter);
 
 app.use('/message', message);
 
-app.use('/cadastro', cadastro);
+app.use('/produtos', produtos);
 
 app.listen(PORT, ()=> console.log(`O servidor está rodando na porta ${PORT} `));

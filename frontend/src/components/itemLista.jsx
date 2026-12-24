@@ -7,7 +7,7 @@ function ItemLista({produto, funcao, editar}){
 
     async function removerProduto() {
         try{// passa o id pela url
-            const resposta = await fetch(`http://localhost:3000/cadastro/remover/${ID}`, {
+            const resposta = await fetch(`http://localhost:3000/produtos/remover/${ID}`, {
                 method:'DELETE',
             });
 

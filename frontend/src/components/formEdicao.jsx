@@ -11,7 +11,7 @@ function FormEdicao({produto, aoCancelar, funcao}){
         evento.preventDefault();
 
         try {
-            const resposta = await fetch(`http://localhost:3000/cadastro/editar/${ID}`, {
+            const resposta = await fetch(`http://localhost:3000/produtos/editar/${ID}`, {
                 method:'PATCH',
                 headers: {
                     'Content-Type': 'application/json',
