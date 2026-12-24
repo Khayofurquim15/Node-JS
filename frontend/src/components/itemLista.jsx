@@ -34,7 +34,7 @@ function ItemLista({produto, funcao, editar}){
             <button onClick={removerProduto} >Excluir</button>
             <button onClick={()=> editar(produto)} >Editar</button>
 
-            <Link to={`/produto/:${produto.id}`} >Detalhes</Link>
+            <Link to={`/produto/${produto.id}`} >Detalhes</Link>
         </li>
     );
 };
