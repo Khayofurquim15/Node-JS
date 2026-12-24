@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import './App.css'
-import Formulario from '../components/formulario';
+import Formulario from '../../components/formulario';
 import { useEffect } from 'react';
-import ItemLista from '../components/itemLista';
-import FormEdicao from '../components/formEdicao';
+import ItemLista from '../../components/itemLista';
+import FormEdicao from '../../components/formEdicao';
 
 function App() {
 

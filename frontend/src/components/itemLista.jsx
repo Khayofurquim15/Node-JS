@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import FormEdicao from "./formEdicao";
+import { Link } from "react-router";
 
 function ItemLista({produto, funcao, editar}){
 
@@ -27,10 +27,14 @@ function ItemLista({produto, funcao, editar}){
 
     return(
         <li style={{display:'flex', justifyContent:'space-between', alignItems:'center', width:'400px', fontWeight:'bold', fontSize:'1.2em'}} >
+
             <p>Nome: {produto.name} </p>
             <p>Preço: R$ {Number(produto.price).toFixed(2)} </p>
+            
             <button onClick={removerProduto} >Excluir</button>
             <button onClick={()=> editar(produto)} >Editar</button>
+
+            <Link to={`/produto/:${produto.id}`} >Detalhes</Link>
         </li>
     );
 };
