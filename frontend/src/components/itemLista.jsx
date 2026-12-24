@@ -29,7 +29,7 @@ function ItemLista({produto, funcao, editar}){
         <li style={{display:'flex', justifyContent:'space-between', alignItems:'center', width:'400px', fontWeight:'bold', fontSize:'1.2em'}} >
 
             <p>Nome: {produto.name} </p>
-            <p>Preço: R$ {Number(produto.price).toFixed(2)} </p>
+            <p>Preço: {Number(produto.price).toLocaleString('pt-BR', {style:'currency', currency:'BRL'})} </p>
             
             <button onClick={removerProduto} >Excluir</button>
             <button onClick={()=> editar(produto)} >Editar</button>

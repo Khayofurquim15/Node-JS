@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router";
 
 function ProdutoRoute(){
     
-    const [status, setStatus] = useState(null);
+    const [status, setStatus] = useState('');
     const [lista, setLista] = useState([]);
     const { id } = useParams();
 
@@ -20,7 +20,7 @@ function ProdutoRoute(){
             const data = await resposta.json();
             setLista(Array.isArray(data) ? data: []);
             
-            setStatus('ok');
+            setStatus('');
         } catch (error) {
             console.log(error);
             setStatus(<button onClick={pegarLista} >Tentar novamente</button>);
@@ -30,7 +30,6 @@ function ProdutoRoute(){
     useEffect(()=> {
         pegarLista();
     }, []);
-    console.log(lista)
 
     const produto = lista.find(item => item.id === Number(id));
     
@@ -38,11 +37,11 @@ function ProdutoRoute(){
         <div>
             <h1>Essa é a rota de produto</h1>
 
-            {status && <div>
+            <div>
                 <h2>Nome do produto: {produto == undefined ? 'Carregando...': produto.name} </h2>
-                <h2>Preço do produto: R$ {produto == undefined ? 'Carregando...' : Number(produto.price).toFixed(2)} </h2>
-            </div>}
-
+                <h2>Preço do produto: {produto == undefined ? 'Carregando...' : Number(produto.price).toLocaleString('pt-BR', {style:'currency', currency:'BRL'})} </h2>
+            </div>
+            <p> {status} </p>
 
             <Link to={"/"} >Voltar ao Home</Link>
         </div>
