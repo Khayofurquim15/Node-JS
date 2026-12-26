@@ -4,6 +4,7 @@ function FormEdicao({produto, aoCancelar, funcao}){
 
     const [newName, setNewName] = useState(produto.name);
     const [newPrice, setNewPrice] = useState(produto.price);
+    const [newDesc, setNewDesc] = useState(produto.desc);
 
     const ID = produto.id;
 
@@ -19,6 +20,7 @@ function FormEdicao({produto, aoCancelar, funcao}){
                 body:JSON.stringify({
                     newName,
                     newPrice,
+                    newDesc,
                 }),
             });
             
@@ -54,6 +56,14 @@ function FormEdicao({produto, aoCancelar, funcao}){
                 step={0.01}
                 onChange={(e)=> setNewPrice(e.target.value)}
                 id="newPrice"
+            />
+
+            <input
+                type="text"
+                defaultValue={produto.desc}
+                onChange={(e)=> setNewDesc(e.target.value)}
+                maxLength={40}
+                id="newDesc"
             />
 
             <button onClick={aoCancelar} >Cancelar</button>

@@ -4,6 +4,7 @@ function Formulario({funcao}){
 
     const [name, setName] = useState('');
     const [price, setPrice] = useState('');
+    const [desc, setDesc] = useState('');
     const [status, setStatus] = useState('');
 
     async function pegarForm(evento){
@@ -19,6 +20,7 @@ function Formulario({funcao}){
                 body: JSON.stringify({ // passa as informações em JSON pro body
                     name,
                     price: Number(price),
+                    desc,
                 }),
             });
             
@@ -31,6 +33,7 @@ function Formulario({funcao}){
             
             setName('');
             setPrice('');
+            setDesc('');
 
         } catch (error) {
             console.log(error)
@@ -61,6 +64,16 @@ function Formulario({funcao}){
                 value={price}
                 id="price"
             />
+
+            <input style={{padding:'10px'}}
+                type="text"
+                placeholder="Descrição do produto..."
+                required
+                onChange={(e)=> setDesc(e.target.value)}
+                maxLength={40}
+                value={desc}
+                id="desc"
+             />
 
             <button type="submit" style={{padding:'10px'}} >
                 Adicionar Produto

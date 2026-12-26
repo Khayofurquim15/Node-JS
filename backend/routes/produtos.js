@@ -5,19 +5,20 @@ const router = express.Router();
 app.use(express.json());
 
 const listaProdutos = [
-    {id:999999, name:'feijao', price:23},
-    {id:111111, name:'salgado', price:5.75}
+    {id:999999, name:'feijao', price:23, desc:'skkaksoKSKSk'},
+    {id:111111, name:'salgado', price:5.75, desc:'cwewkcxwkkwxkkxwlwllxllwxwxzlw'}
 ];
 
 // rota que adiciona um novo produto
 router.post('/cadastro', async (req, res)=> {
     try {
-        const {name, price} = await req.body;
+        const {name, price, desc} = await req.body;
 
         const produto = {
             id: Date.now(),
             name: name.toLowerCase(),
-            price: Number(price)
+            price: Number(price),
+            desc:desc.toLocaleLowerCase()
         };
 
         listaProdutos.push(produto);
@@ -64,7 +65,7 @@ router.delete('/remover/:id', (req, res)=> {
 // rota para editar um produto
 router.patch('/editar/:id', (req, res)=> {
     try {
-        const {newName, newPrice} = req.body;
+        const {newName, newPrice, newDesc} = req.body;
         const id = Number(req.params.id);
 
         // procura o produto pelo id pego na url
@@ -90,6 +91,15 @@ router.patch('/editar/:id', (req, res)=> {
             }
          // troca os valores direto na lista
          produto.price = priceLimpo;
+        }
+
+        if(newDesc !== undefined){
+            const descLimpo = String(newDesc).trim().toLocaleLowerCase();
+
+            if(!descLimpo){
+                return res.json({message:'Coloque a descrição valida'});
+            }
+         produto.desc = descLimpo;
         }
 
         return res.json({message:'Produto editado!'});

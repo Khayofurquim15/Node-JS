@@ -40,6 +40,7 @@ function ProdutoRoute(){
             <div>
                 <h2>Nome do produto: {produto == undefined ? 'Carregando...': produto.name} </h2>
                 <h2>Preço do produto: {produto == undefined ? 'Carregando...' : Number(produto.price).toLocaleString('pt-BR', {style:'currency', currency:'BRL'})} </h2>
+                <p>Descrição: {produto == undefined ? 'Carregando...' : produto.desc} </p>
             </div>
             <p> {status} </p>
 
